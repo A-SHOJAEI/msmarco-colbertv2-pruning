@@ -1,0 +1,52 @@
+experiment:
+  name: msmarco_full
+
+paths:
+  data_root: datasets
+  run_root: runs
+  artifact_root: artifacts
+
+reproducibility:
+  seed: 42
+  torch_deterministic: true
+  cudnn_deterministic: true
+  cudnn_benchmark: false
+  deterministic_warn_only: true
+
+dataset:
+  mode: msmarco
+  msmarco:
+    version: v1
+    urls:
+      - https://msmarco.z22.web.core.windows.net/msmarcoranking/collectionandqueries.tar.gz
+      - https://msmarco.z22.web.core.windows.net/msmarcoranking/qrels.train.tsv
+      - https://msmarco.z22.web.core.windows.net/msmarcoranking/qrels.dev.tsv
+      - https://msmarco.z22.web.core.windows.net/msmarcoranking/qidpidtriples.train.full.2.tsv.gz
+    max_train_triples: 40000000
+
+training:
+  device: cuda
+  dpr:
+    encoder_name: bert-base-uncased
+    batch_size: 32
+    epochs: 2
+    lr: 2.0e-5
+    embed_dim: 768
+    max_length: 256
+  colbert:
+    encoder_name: bert-base-uncased
+    batch_size: 16
+    epochs: 2
+    lr: 3.0e-6
+    embed_dim: 128
+    max_query_length: 32
+    max_doc_length: 180
+    margin: 0.1
+
+evaluation:
+  top_k: 1000
+  bm25_k1: 0.9
+  bm25_b: 0.4
+  colbert:
+    prune_ratio: 0.5
+    candidate_k: 1000

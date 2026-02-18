@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+artifacts/*
+!artifacts/.gitkeep
+datasets/
+runs/
+get-pip.py
+*.egg-info/
+dist/
+build/
+.env

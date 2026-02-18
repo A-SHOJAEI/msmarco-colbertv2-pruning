@@ -1,0 +1,56 @@
+# Smaller config for development and debugging.
+# Uses fewer training triples and smaller batches for faster iteration.
+# Results from this config should NOT be reported as final numbers.
+
+experiment:
+  name: msmarco_dev
+
+paths:
+  data_root: datasets
+  run_root: runs
+  artifact_root: artifacts
+
+reproducibility:
+  seed: 42
+  torch_deterministic: true
+  cudnn_deterministic: true
+  cudnn_benchmark: false
+  deterministic_warn_only: true
+
+dataset:
+  mode: msmarco
+  msmarco:
+    version: v1
+    urls:
+      - https://msmarco.z22.web.core.windows.net/msmarcoranking/collectionandqueries.tar.gz
+      - https://msmarco.z22.web.core.windows.net/msmarcoranking/qrels.train.tsv
+      - https://msmarco.z22.web.core.windows.net/msmarcoranking/qrels.dev.tsv
+      - https://msmarco.z22.web.core.windows.net/msmarcoranking/qidpidtriples.train.full.2.tsv.gz
+    max_train_triples: 1000000
+
+training:
+  device: cuda
+  dpr:
+    encoder_name: bert-base-uncased
+    batch_size: 32
+    epochs: 1
+    lr: 2.0e-5
+    embed_dim: 768
+    max_length: 128
+  colbert:
+    encoder_name: bert-base-uncased
+    batch_size: 8
+    epochs: 1
+    lr: 3.0e-6
+    embed_dim: 128
+    max_query_length: 32
+    max_doc_length: 128
+    margin: 0.1
+
+evaluation:
+  top_k: 100
+  bm25_k1: 0.9
+  bm25_b: 0.4
+  colbert:
+    prune_ratio: 0.5
+    candidate_k: 100
